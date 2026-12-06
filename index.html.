@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Poly Hub - Scripts</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;800&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --bg: #0f0f13;
+            --card-bg: #1a1a20;
+            --accent: #7289da;
+            --accent-hover: #5b6eae;
+            --text: #ffffff;
+            --text-muted: #a0a0a0;
+            --success: #43b581;
+        }
+        * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Inter', sans-serif; }
+        body { background-color: var(--bg); color: var(--text); padding: 2rem; }
+        
+        /* Header */
+        .header { text-align: center; margin-bottom: 3rem; }
+        .header h1 { font-size: 2.5rem; font-weight: 800; background: linear-gradient(90deg, #fff, #7289da); -webkit-background-clip: text; -webkit-text-fill-color: transparent; margin-bottom: 0.5rem; }
+        .header p { color: var(--text-muted); font-size: 1.1rem; }
+        
+        /* Search Bar */
+        .search-container { max-width: 600px; margin: 0 auto 3rem auto; position: relative; }
+        .search-bar { width: 100%; padding: 1rem 1.5rem; border-radius: 50px; background: var(--card-bg); border: 1px solid #333; color: white; font-size: 1rem; outline: none; transition: all 0.3s ease; }
+        .search-bar:focus { border-color: var(--accent); box-shadow: 0 0 0 3px rgba(114, 137, 218, 0.2); }
+        
+        /* Grid */
+        .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 1.5rem; max-width: 1200px; margin: 0 auto; }
+        
+        /* Game Card */
+        .card { background: var(--card-bg); border-radius: 12px; padding: 1.5rem; border: 1px solid #2a2a30; transition: transform 0.2s, box-shadow 0.2s; display: flex; flex-direction: column; justify-content: space-between; }
+        .card:hover { transform: translateY(-5px); box-shadow: 0 10px 20px rgba(0,0,0,0.5); border-color: var(--accent); }
+        
+        .card-header { display: flex; justify-content: space-between; align-items: flex-start; margin-bottom: 1rem; }
+        .card-title { font-size: 1.2rem; font-weight: 600; }
+        .card-players { color: var(--text-muted); font-size: 0.9rem; }
+        
+        .status { display: inline-flex; align-items: center; background: rgba(67, 181, 129, 0.1); color: var(--success); padding: 0.25rem 0.75rem; border-radius: 20px; font-size: 0.8rem; font-weight: 600; margin-bottom: 1rem; width: fit-content; }
+        .status::before { content: ''; display: inline-block; width: 6px; height: 6px; background: var(--success); border-radius: 50%; margin-right: 6px; }
+        
+        /* Buttons */
+        .btn { width: 100%; padding: 0.8rem; border-radius: 8px; border: none; font-weight: 600; font-size: 1rem; cursor: pointer; transition: background 0.2s; text-align: center; text-decoration: none; display: inline-block; }
+        .btn-primary { background: var(--accent); color: white; }
+        .btn-primary:hover { background: var(--accent-hover); }
+        
+        /* Footer */
+        .footer { text-align: center; margin-top: 4rem; color: var(--text-muted); font-size: 0.9rem; padding-top: 2rem; border-top: 1px solid #2a2a30; }
+    </style>
+</head>
+<body>
+
+    <div class="header">
+        <h1>Poly Hub</h1>
+        <p>Premium, undetected scripts for the most popular Roblox games.</p>
+    </div>
+
+    <div class="search-container">
+        <input type="text" id="searchInput" class="search-bar" placeholder="Search for a game..." onkeyup="filterGames()">
+    </div>
+
+    <div class="grid" id="gameGrid">
+        <!-- Cards will be injected here by JavaScript -->
+    </div>
+
+    <div class="footer">
+        &copy; 2026 Poly Hub. All rights reserved. <br>
+        <a href="#" style="color: var(--accent); text-decoration: none; margin-top: 10px; display: inline-block;">Join our Discord</a>
+    </div>
+
+    <script>
+        // The Games List (You can add as many as you want here)
+        const allGames = [
+            { name: "Anime Dice", players: "4.9k", status: "Working", id: "anime-dice" },
+            { name: "Throw Food For Animals", players: "68.4k", status: "Working", id: "throw-food" },
+            { name: "Basketball Legends", players: "4.9k", status: "Working", id: "basketball" },
+            { name: "Funky Duels!", players: "1.5k", status: "Working", id: "funky-duels" },
+            { name: "Build A Boat For Treasure", players: "12.9k", status: "Working", id: "build-boat" },
+            { name: "Lumber Tycoon 2", players: "1.8k", status: "Working", id: "lumber-tycoon" },
+            { name: "Bee Swarm Simulator", players: "63.4k", status: "Working", id: "bee-swarm" },
+            { name: "Backrooms Company", players: "2.2k", status: "Working", id: "backrooms" },
+            { name: "Break and Steal an Egg", players: "8.8k", status: "Working", id: "steal-egg" },
+            { name: "99 Nights in the Forest", players: "157.7k", status: "Working", id: "99-nights" },
+            { name: "RIVALS", players: "119.9k", status: "Working", id: "rivals" },
+            { name: "The Forge", players: "21.4k", status: "Working", id: "the-forge" },
+            { name: "Arsenal", players: "4.4k", status: "Working", id: "arsenal" },
+            { name: "Blox Fruits", players: "250k+", status: "Working", id: "blox-fruits" }
+        ];
+
+        function renderGames(gamesToRender) {
+            const grid = document.getElementById('gameGrid');
+            grid.innerHTML = '';
+
+            gamesToRender.forEach(game => {
+                const card = document.createElement('div');
+                card.className = 'card';
+                card.innerHTML = `
+                    <div>
+                        <div class="card-header">
+                            <span class="card-title">${game.name}</span>
+                            <span class="card-players">${game.players}</span>
+                        </div>
+                        <div class="status">${game.status}</div>
+                    </div>
+                    <button class="btn btn-primary" onclick="loadScript('${game.id}')">Load Script</button>
+                `;
+                grid.appendChild(card);
+            });
+        }
+
+        function filterGames() {
+            const query = document.getElementById('searchInput').value.toLowerCase();
+            const filtered = allGames.filter(game => game.name.toLowerCase().includes(query));
+            renderGames(filtered);
+        }
+
+        function loadScript(gameId) {
+            // We will update this URL once we host the actual scripts!
+            const scriptUrl = `https://raw.githubusercontent.com/yourusername/polyhub-scripts/main/${gameId}.lua`;
+            const loadstring = `loadstring(game:HttpGet("${scriptUrl}"))()`;
+            
+            navigator.clipboard.writeText(loadstring).then(() => {
+                alert(`Script for ${gameId} copied to clipboard!\n\nPaste this in your executor:\n\n${loadstring}`);
+            }).catch(err => {
+                alert("Failed to copy. Please manually copy the script.");
+            });
+        }
+
+        // Initialize the website
+        renderGames(allGames);
+    </script>
+</body>
+</html>
