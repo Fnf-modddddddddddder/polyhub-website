@@ -3,96 +3,215 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Poly Hub - Scripts</title>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;800&display=swap" rel="stylesheet">
+    <title>PolyScript | Premium Hub</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;800;900&display=swap" rel="stylesheet">
     <style>
         :root {
-            --bg: #0f0f13;
-            --card-bg: #1a1a20;
-            --accent: #7289da;
-            --accent-hover: #5b6eae;
+            --bg: #08080a;
+            --card-bg: rgba(20, 20, 25, 0.7);
+            --accent: #8773ff;
+            --accent-glow: rgba(135, 115, 255, 0.3);
             --text: #ffffff;
-            --text-muted: #a0a0a0;
-            --success: #43b581;
+            --text-dim: #8c8c9a;
+            --success: #4ade80;
         }
+        
         * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Inter', sans-serif; }
-        body { background-color: var(--bg); color: var(--text); padding: 2rem; }
+        
+        body { 
+            background-color: var(--bg); 
+            color: var(--text); 
+            padding: 2rem;
+            background-image: radial-gradient(circle at 50% 0%, #1a1a2e 0%, #08080a 70%);
+            min-height: 100vh;
+        }
         
         /* Header */
-        .header { text-align: center; margin-bottom: 3rem; }
-        .header h1 { font-size: 2.5rem; font-weight: 800; background: linear-gradient(90deg, #fff, #7289da); -webkit-background-clip: text; -webkit-text-fill-color: transparent; margin-bottom: 0.5rem; }
-        .header p { color: var(--text-muted); font-size: 1.1rem; }
+        .header { text-align: center; margin-bottom: 3rem; margin-top: 2rem; }
+        .header h1 { 
+            font-size: 3rem; 
+            font-weight: 900; 
+            letter-spacing: -1px;
+            background: linear-gradient(135deg, #fff 0%, #8773ff 100%); 
+            -webkit-background-clip: text; 
+            -webkit-text-fill-color: transparent; 
+            margin-bottom: 0.5rem; 
+            text-shadow: 0 0 30px var(--accent-glow);
+        }
+        .header p { color: var(--text-dim); font-size: 1.1rem; font-weight: 400; }
         
         /* Search Bar */
         .search-container { max-width: 600px; margin: 0 auto 3rem auto; position: relative; }
-        .search-bar { width: 100%; padding: 1rem 1.5rem; border-radius: 50px; background: var(--card-bg); border: 1px solid #333; color: white; font-size: 1rem; outline: none; transition: all 0.3s ease; }
-        .search-bar:focus { border-color: var(--accent); box-shadow: 0 0 0 3px rgba(114, 137, 218, 0.2); }
+        .search-bar { 
+            width: 100%; 
+            padding: 1.2rem 1.5rem; 
+            border-radius: 12px; 
+            background: var(--card-bg); 
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.1); 
+            color: white; 
+            font-size: 1rem; 
+            outline: none; 
+            transition: all 0.3s ease; 
+            box-shadow: 0 4px 20px rgba(0,0,0,0.2);
+        }
+        .search-bar:focus { border-color: var(--accent); box-shadow: 0 0 20px var(--accent-glow); }
         
         /* Grid */
-        .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 1.5rem; max-width: 1200px; margin: 0 auto; }
+        .grid { 
+            display: grid; 
+            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); 
+            gap: 1.5rem; 
+            max-width: 1200px; 
+            margin: 0 auto; 
+        }
         
         /* Game Card */
-        .card { background: var(--card-bg); border-radius: 12px; padding: 1.5rem; border: 1px solid #2a2a30; transition: transform 0.2s, box-shadow 0.2s; display: flex; flex-direction: column; justify-content: space-between; }
-        .card:hover { transform: translateY(-5px); box-shadow: 0 10px 20px rgba(0,0,0,0.5); border-color: var(--accent); }
+        .card { 
+            background: var(--card-bg); 
+            backdrop-filter: blur(10px);
+            border-radius: 16px; 
+            padding: 1.5rem; 
+            border: 1px solid rgba(255, 255, 255, 0.05); 
+            transition: transform 0.2s, box-shadow 0.2s; 
+            display: flex; 
+            flex-direction: column; 
+            justify-content: space-between; 
+        }
+        .card:hover { 
+            transform: translateY(-5px); 
+            box-shadow: 0 10px 30px rgba(0,0,0,0.5); 
+            border-color: rgba(135, 115, 255, 0.5); 
+        }
         
         .card-header { display: flex; justify-content: space-between; align-items: flex-start; margin-bottom: 1rem; }
-        .card-title { font-size: 1.2rem; font-weight: 600; }
-        .card-players { color: var(--text-muted); font-size: 0.9rem; }
+        .card-title { font-size: 1.2rem; font-weight: 700; }
+        .card-players { color: var(--text-dim); font-size: 0.85rem; font-weight: 600; background: rgba(255,255,255,0.05); padding: 4px 8px; border-radius: 6px; }
         
-        .status { display: inline-flex; align-items: center; background: rgba(67, 181, 129, 0.1); color: var(--success); padding: 0.25rem 0.75rem; border-radius: 20px; font-size: 0.8rem; font-weight: 600; margin-bottom: 1rem; width: fit-content; }
-        .status::before { content: ''; display: inline-block; width: 6px; height: 6px; background: var(--success); border-radius: 50%; margin-right: 6px; }
+        .status { 
+            display: inline-flex; 
+            align-items: center; 
+            background: rgba(74, 222, 128, 0.1); 
+            color: var(--success); 
+            padding: 0.3rem 0.8rem; 
+            border-radius: 20px; 
+            font-size: 0.75rem; 
+            font-weight: 700; 
+            margin-bottom: 1.5rem; 
+            width: fit-content; 
+            letter-spacing: 0.5px;
+        }
+        .status::before { content: ''; display: inline-block; width: 6px; height: 6px; background: var(--success); border-radius: 50%; margin-right: 6px; box-shadow: 0 0 8px var(--success); }
         
         /* Buttons */
-        .btn { width: 100%; padding: 0.8rem; border-radius: 8px; border: none; font-weight: 600; font-size: 1rem; cursor: pointer; transition: background 0.2s; text-align: center; text-decoration: none; display: inline-block; }
-        .btn-primary { background: var(--accent); color: white; }
-        .btn-primary:hover { background: var(--accent-hover); }
+        .btn { 
+            width: 100%; 
+            padding: 0.9rem; 
+            border-radius: 10px; 
+            border: none; 
+            font-weight: 800; 
+            font-size: 0.95rem; 
+            cursor: pointer; 
+            transition: all 0.2s; 
+            text-align: center; 
+            text-decoration: none; 
+            display: inline-block; 
+            background: var(--accent); 
+            color: white; 
+            box-shadow: 0 4px 15px var(--accent-glow);
+        }
+        .btn:hover { background: #7261e6; transform: scale(1.02); }
         
         /* Footer */
-        .footer { text-align: center; margin-top: 4rem; color: var(--text-muted); font-size: 0.9rem; padding-top: 2rem; border-top: 1px solid #2a2a30; }
+        .footer { text-align: center; margin-top: 5rem; color: var(--text-dim); font-size: 0.9rem; padding-top: 2rem; border-top: 1px solid rgba(255,255,255,0.05); }
+        .footer a { color: var(--accent); text-decoration: none; font-weight: 600; transition: color 0.2s; }
+        .footer a:hover { color: white; }
+        
+        /* Toast Notification */
+        #toast {
+            visibility: hidden;
+            min-width: 250px;
+            background-color: var(--success);
+            color: #000;
+            text-align: center;
+            border-radius: 8px;
+            padding: 16px;
+            position: fixed;
+            z-index: 1;
+            left: 50%;
+            bottom: 30px;
+            transform: translateX(-50%);
+            font-size: 16px;
+            font-weight: 800;
+            box-shadow: 0 4px 15px rgba(74, 222, 128, 0.4);
+        }
+        #toast.show { visibility: visible; animation: fadein 0.5s, fadeout 0.5s 2.5s; }
+        @keyframes fadein { from {bottom: 0; opacity: 0;} to {bottom: 30px; opacity: 1;} }
+        @keyframes fadeout { from {bottom: 30px; opacity: 1;} to {bottom: 0; opacity: 0;} }
     </style>
 </head>
 <body>
 
     <div class="header">
-        <h1>Poly Hub</h1>
-        <p>Premium, undetected scripts for the most popular Roblox games.</p>
+        <h1>PolyScript</h1>
+        <p>Premium, undetected scripts for the best Roblox games.</p>
     </div>
 
     <div class="search-container">
-        <input type="text" id="searchInput" class="search-bar" placeholder="Search for a game..." onkeyup="filterGames()">
+        <input type="text" id="searchInput" class="search-bar" placeholder="🔍 Search for a game..." onkeyup="filterGames()">
     </div>
 
     <div class="grid" id="gameGrid">
-        <!-- Cards will be injected here by JavaScript -->
+        <!-- Cards are injected here by JavaScript -->
     </div>
 
     <div class="footer">
-        &copy; 2026 Poly Hub. All rights reserved. <br>
-        <a href="#" style="color: var(--accent); text-decoration: none; margin-top: 10px; display: inline-block;">Join our Discord</a>
+        &copy; 2026 PolyScript. All rights reserved. <br>
+        <a href="https://discord.gg/R9fZKdyxVd" target="_blank">Join our Discord</a>
     </div>
 
+    <!-- Copy Notification -->
+    <div id="toast">Script Copied!</div>
+
     <script>
-        // The Games List (You can add as many as you want here)
+        // 1. YOUR GAME LIST
         const allGames = [
-            { name: "Anime Dice", players: "4.9k", status: "Working", id: "anime-dice" },
-            { name: "Throw Food For Animals", players: "68.4k", status: "Working", id: "throw-food" },
-            { name: "Basketball Legends", players: "4.9k", status: "Working", id: "basketball" },
-            { name: "Funky Duels!", players: "1.5k", status: "Working", id: "funky-duels" },
-            { name: "Build A Boat For Treasure", players: "12.9k", status: "Working", id: "build-boat" },
-            { name: "Lumber Tycoon 2", players: "1.8k", status: "Working", id: "lumber-tycoon" },
-            { name: "Bee Swarm Simulator", players: "63.4k", status: "Working", id: "bee-swarm" },
-            { name: "Backrooms Company", players: "2.2k", status: "Working", id: "backrooms" },
-            { name: "Break and Steal an Egg", players: "8.8k", status: "Working", id: "steal-egg" },
-            { name: "99 Nights in the Forest", players: "157.7k", status: "Working", id: "99-nights" },
-            { name: "RIVALS", players: "119.9k", status: "Working", id: "rivals" },
-            { name: "The Forge", players: "21.4k", status: "Working", id: "the-forge" },
-            { name: "Arsenal", players: "4.4k", status: "Working", id: "arsenal" },
-            { name: "Blox Fruits", players: "250k+", status: "Working", id: "blox-fruits" }
+            { name: "Steal An Egg", players: "2.8M", status: "Working", id: "steal-an-egg" },
+            { name: "Brookhaven RP", players: "650K", status: "Working", id: "brookhaven" },
+            { name: "Throw Food For Animals", players: "482K", status: "Working", id: "throw-food" },
+            { name: "Blox Fruits", players: "250K+", status: "Working", id: "blox-fruits" },
+            { name: "Adopt Me!", players: "200K+", status: "Working", id: "adopt-me" },
+            { name: "Murder Mystery 2", players: "316K", status: "Working", id: "mm2" },
+            { name: "RIVALS", players: "250K", status: "Working", id: "rivals" },
+            { name: "Steal a Brainrot", players: "150K+", status: "Working", id: "steal-brainrot" },
+            { name: "DONT SPLASH", players: "135K", status: "Working", id: "dont-splash" },
+            { name: "Fisch", players: "90K", status: "Working", id: "fisch" },
+            { name: "Grow a Garden", players: "85K", status: "Working", id: "grow-garden" },
+            { name: "King Legacy", players: "75K", status: "Working", id: "king-legacy" },
+            { name: "Forsaken", players: "60K", status: "Working", id: "forsaken" },
+            { name: "Anime Pixel Legends", players: "50K", status: "Working", id: "anime-pixel" },
+            { name: "Road to Area 51", players: "45K", status: "Working", id: "area-51" },
+            { name: "Build an AI", players: "30K", status: "Working", id: "build-ai" },
+            { name: "Grow Wings", players: "25K", status: "Working", id: "grow-wings" },
+            { name: "Tower Defense Simulator", players: "20K", status: "Working", id: "tds" },
+            { name: "99 Nights in the Forest", players: "157K", status: "Working", id: "99-nights" },
+            { name: "Arsenal", players: "15K", status: "Working", id: "arsenal" },
+            { name: "Doors", players: "40K", status: "Working", id: "doors" },
+            { name: "Bee Swarm Simulator", players: "63K", status: "Working", id: "bee-swarm" },
+            { name: "Pet Simulator 99", players: "100K", status: "Working", id: "ps99" },
+            { name: "Jailbreak", players: "20K", status: "Working", id: "jailbreak" },
+            { name: "Piggy", players: "15K", status: "Working", id: "piggy" },
+            { name: "The Forge", players: "21K", status: "Working", id: "the-forge" },
+            { name: "Dead Rails", players: "18K", status: "Working", id: "dead-rails" },
+            { name: "Blue Lock Rivals", players: "35K", status: "Working", id: "blue-lock" },
+            { name: "Anime Vanguards", players: "40K", status: "Working", id: "anime-vanguard" },
+            { name: "Sols RNG", players: "30K", status: "Working", id: "sols-rng" }
         ];
 
+        // 2. RENDER THE CARDS
         function renderGames(gamesToRender) {
             const grid = document.getElementById('gameGrid');
-            grid.innerHTML = '';
+            grid.innerHTML = ''; // Clear current games
 
             gamesToRender.forEach(game => {
                 const card = document.createElement('div');
@@ -105,31 +224,41 @@
                         </div>
                         <div class="status">${game.status}</div>
                     </div>
-                    <button class="btn btn-primary" onclick="loadScript('${game.id}')">Load Script</button>
+                    <button class="btn" onclick="copyScript('${game.name}')">Get Script</button>
                 `;
                 grid.appendChild(card);
             });
         }
 
+        // 3. SEARCH FUNCTION
         function filterGames() {
             const query = document.getElementById('searchInput').value.toLowerCase();
             const filtered = allGames.filter(game => game.name.toLowerCase().includes(query));
             renderGames(filtered);
         }
 
-        function loadScript(gameId) {
-            // We will update this URL once we host the actual scripts!
-            const scriptUrl = `https://raw.githubusercontent.com/yourusername/polyhub-scripts/main/${gameId}.lua`;
+        // 4. COPY SCRIPT FUNCTION
+        function copyScript(gameName) {
+            // Replace this URL with the actual loadstring for your script!
+            // For now, it copies a fake example.
+            const scriptUrl = `https://raw.githubusercontent.com/Fnf-modddddddddddddder/PolyScripts-Hub/main/main.lua`;
             const loadstring = `loadstring(game:HttpGet("${scriptUrl}"))()`;
             
             navigator.clipboard.writeText(loadstring).then(() => {
-                alert(`Script for ${gameId} copied to clipboard!\n\nPaste this in your executor:\n\n${loadstring}`);
+                showToast();
             }).catch(err => {
-                alert("Failed to copy. Please manually copy the script.");
+                alert("Failed to copy script. Please check browser permissions.");
             });
         }
 
-        // Initialize the website
+        // 5. SHOW TOAST NOTIFICATION
+        function showToast() {
+            const toast = document.getElementById("toast");
+            toast.className = "show";
+            setTimeout(function(){ toast.className = toast.className.replace("show", ""); }, 3000);
+        }
+
+        // 6. INITIALIZE
         renderGames(allGames);
     </script>
 </body>
