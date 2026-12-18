@@ -180,16 +180,29 @@ footer a{color:var(--accent);text-decoration:none;font-weight:600}
     </div>
   </section>
 
-  <section id="hwid" class="two-col">
-    <div class="info-card">
+<section id="hwid" class="bento">
+    <div class="bento-card">
       <h3>🔁 HWID Reset</h3>
-      <p>Keys are locked to your device HWID. If you switched devices or need a reset, open the Jnkie dashboard or ask in our Discord support.</p>
-      <a class="btn btn-secondary" href="https://jnkie.com" target="_blank">Open Jnkie Dashboard</a>
+      <p>Your key is locked to your device HWID. To reset it, copy your <code>Poly-...</code> key below, then open the Jnkie Key Manager (or ask in Discord support).</p>
+
+      <div class="input-row">
+        <input id="hwidKeyInput" class="input" placeholder="Poly-XXXX-XXXX-XXXX" autocomplete="off">
+        <button id="copyKeyBtn" class="btn btn-primary" onclick="copyKeyForReset()">Copy Key</button>
+      </div>
+      <div id="hwidMsg" class="reset-msg dim-text">Paste your key, copy it, then open the Key Manager below.</div>
+
+      <div style="margin-top:1rem;display:flex;gap:.7rem;flex-wrap:wrap">
+        <a class="btn btn-secondary" id="jnkieServiceBtn" href="#" target="_blank">Open Jnkie Key Manager</a>
+        <a class="btn btn-secondary" id="hwidDiscordBtn" href="#" target="_blank">Discord Support</a>
+      </div>
     </div>
-    <div class="info-card">
+
+    <div class="bento-card">
       <h3>🛡️ Safe Usage</h3>
       <p>Use an alt account when testing scripts. Scripts are used at your own risk — PolyScripts is not responsible for Roblox moderation actions.</p>
-      <a class="btn btn-secondary" href="https://discord.gg/R9fZKdyxVd" target="_blank">Support / Tickets</a>
+      <div style="display:flex;gap:.7rem;flex-wrap:wrap;margin-top:.4rem">
+        <a class="btn btn-secondary" id="supportBtn" href="#" target="_blank">Support / Tickets</a>
+      </div>
     </div>
   </section>
 
